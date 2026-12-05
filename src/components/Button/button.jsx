@@ -10,6 +10,8 @@ const Button = ({ text = "Give Feedback", onClick }) => {
     >
       {text}
     </button>
+
+    
   );
 };
 
