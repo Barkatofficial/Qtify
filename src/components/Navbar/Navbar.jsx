@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import Button from "../Button/Button";
 import Logo from "../Logo/Logo";
 import Search from "../Search/Search";
 import styles from "./Navbar.module.css";
+import Button from "../Button/Button";
 
 function Navbar({ searchData }) {
   return (
@@ -16,7 +16,7 @@ function Navbar({ searchData }) {
         searchData={searchData}
       />
 
-  <Button text="Give Feedback" />
+    <Button />
     </nav>
   );
 }
