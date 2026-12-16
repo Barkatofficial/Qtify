@@ -39,3 +39,41 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+
+.sectionTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+  margin: 0 0 12px 0;
+}
+
+.genreTabs {
+  min-height: 38px;
+  margin-bottom: 16px;
+}
+
+.genreTabs :global(.MuiTabs-flexContainer) {
+  gap: 8px;
+}
+
+.genreTabs :global(.MuiTab-root) {
+  min-width: auto;
+  min-height: 38px;
+  padding: 8px 16px;
+  color: white;
+  text-transform: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.genreTabs :global(.Mui-selected) {
+  color: white !important;
+}
+
+.genreTabs :global(.MuiTabs-indicator) {
+  height: 3px;
+  background-color: #34c94b;
+  border-radius: 4px;
+}

@@ -10,17 +10,16 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
-
-  width: 35px;
-  height: 35px;
-
+  width: 26px;
+  height: 26px;
   border: none;
   border-radius: 50%;
-
-  background: transparent;
-  color: #34c94b;
-
+  background: #34c94b;
+  color: white;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .leftButton {
@@ -34,3 +33,4 @@
 .navigationButton:disabled {
   display: none;
 }
+

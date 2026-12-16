@@ -18,6 +18,12 @@ function App() {
         apiEndpoint={`${API_BASE_URL}/albums/new`}
       />
 
+      <Section
+        title="Songs"
+        type="songs"
+        apiEndpoint="https://qtify-backend.labs.crio.do/songs"
+        genresEndpoint="https://qtify-backend.labs.crio.do/genres"
+      />
     </>
   )
 }
