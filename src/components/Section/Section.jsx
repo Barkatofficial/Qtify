@@ -3,61 +3,52 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 import AlbumCard from "../Card/Card";
+import Carousel from "../Carousel/Carousel";
+
 import styles from "./Section.module.css";
 
 const Section = ({ title, apiEndpoint }) => {
   const [albums, setAlbums] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [showAll, setShowAll] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
   useEffect(() => {
     const fetchAlbums = async () => {
       try {
-        setLoading(true);
-        setError("");
-
         const response = await axios.get(apiEndpoint);
         setAlbums(response.data);
-      } catch (err) {
-        console.error(`Error fetching ${title}:`, err);
-        setError("Unable to load albums.");
-      } finally {
-        setLoading(false);
+      } catch (error) {
+        console.error("Error fetching albums:", error);
       }
     };
 
     fetchAlbums();
-  }, [apiEndpoint, title]);
-
-const visibleAlbums = albums;
+  }, [apiEndpoint]);
 
   return (
-    <section className={styles.albumSection}>
+    <section className={styles.section}>
       <div className={styles.sectionHeader}>
         <h2>{title}</h2>
 
-        {albums.length > 7 && (
-          <button
-            className={styles.sectionToggle}
-            onClick={() => setShowAll((prev) => !prev)}
-          >
-            {showAll ? "Collapse" : "Show all"}
-          </button>
-        )}
+        <button
+          className={styles.toggleButton}
+          onClick={() => setIsCollapsed((previous) => !previous)}
+        >
+          {isCollapsed ? "Show All" : "Collapse"}
+        </button>
       </div>
 
-      {loading && <p>Loading albums...</p>}
-
-      {error && (
-        <p className={styles.sectionError}>{error}</p>
-      )}
-
-      {!loading && !error && (
-        <div className={styles.albumGrid}>
-          {visibleAlbums.map((album) => (
+      {isCollapsed ? (
+        <Carousel
+          data={albums}
+          renderComponent={(album) => (
+            <AlbumCard album={album} />
+          )}
+        />
+      ) : (
+        <div className={styles.cardGrid}>
+          {albums.map((album, index) => (
             <AlbumCard
-              key={album.id}
+              key={album.id || index}
               album={album}
             />
           ))}

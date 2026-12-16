@@ -1,57 +1,41 @@
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
 
-.albumSection {
-  padding: 20px 24px;
-  color: #ffffff;
+/* Responsive layout */
+@media (max-width: 1200px) {
+  .cardGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .cardGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .sectionHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  width: 100%;
 }
 
-.sectionHeader h2 {
-  font-size: 20px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.sectionToggle {
+.toggleButton{
   background: transparent;
   border: none;
   color: #34c94b;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-}
-
-.albumGrid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 24px 20px;
-  height: auto;
-  overflow: visible;
-}
-
-.sectionError {
-  color: #ff6b6b;
-}
-
-@media (max-width: 1100px) {
-  .albumGrid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
-  .albumGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 480px) {
-  .albumGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

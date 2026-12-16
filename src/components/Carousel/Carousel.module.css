@@ -1,0 +1,36 @@
+
+.carouselContainer {
+  position: relative;
+  width: 100%;
+  padding: 0 35px;
+}
+
+.navigationButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+
+  width: 35px;
+  height: 35px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #34c94b;
+
+  cursor: pointer;
+}
+
+.leftButton {
+  left: 0;
+}
+
+.rightButton {
+  right: 0;
+}
+
+.navigationButton:disabled {
+  display: none;
+}
