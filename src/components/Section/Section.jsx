@@ -5,9 +5,7 @@ import axios from "axios";
 import AlbumCard from "../Card/Card";
 import styles from "./Section.module.css";
 
-const API_URL = "https://qtify-backend.labs.crio.do/albums/top";
-
-const Section = ({ title }) => {
+const Section = ({ title, apiEndpoint }) => {
   const [albums, setAlbums] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -16,10 +14,13 @@ const Section = ({ title }) => {
   useEffect(() => {
     const fetchAlbums = async () => {
       try {
-        const response = await axios.get(API_URL);
+        setLoading(true);
+        setError("");
+
+        const response = await axios.get(apiEndpoint);
         setAlbums(response.data);
       } catch (err) {
-        console.error(err);
+        console.error(`Error fetching ${title}:`, err);
         setError("Unable to load albums.");
       } finally {
         setLoading(false);
@@ -27,7 +28,7 @@ const Section = ({ title }) => {
     };
 
     fetchAlbums();
-  }, []);
+  }, [apiEndpoint, title]);
 
   const visibleAlbums = showAll
     ? albums
@@ -38,22 +39,29 @@ const Section = ({ title }) => {
       <div className={styles.sectionHeader}>
         <h2>{title}</h2>
 
-        <button
-          className={styles.sectionToggle}
-          onClick={() => setShowAll(!showAll)}
-        >
-          {showAll ? "Collapse" : "Show all"}
-        </button>
+        {albums.length > 7 && (
+          <button
+            className={styles.sectionToggle}
+            onClick={() => setShowAll((prev) => !prev)}
+          >
+            {showAll ? "Collapse" : "Show all"}
+          </button>
+        )}
       </div>
 
       {loading && <p>Loading albums...</p>}
 
-      {error && <p className={styles.sectionError}>{error}</p>}
+      {error && (
+        <p className={styles.sectionError}>{error}</p>
+      )}
 
       {!loading && !error && (
         <div className={styles.albumGrid}>
           {visibleAlbums.map((album) => (
-            <AlbumCard key={album.id} album={album} />
+            <AlbumCard
+              key={album.id}
+              album={album}
+            />
           ))}
         </div>
       )}
