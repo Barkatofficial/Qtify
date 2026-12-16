@@ -1,0 +1,55 @@
+
+.albumCard {
+  width: 160px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.albumCardImage {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+}
+
+.albumCardImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.albumCard:hover .albumCardImage img {
+  transform: scale(1.05);
+}
+
+.albumCardContent {
+  background-color: #ffffff;
+  padding: 5px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  border-radius: 0 0 8px 8px;
+}
+
+.followsChip {
+  height: 20px !important;
+  background-color: #121212 !important;
+  color: #ffffff !important;
+  font-size: 10px !important;
+  border-radius: 10px !important;
+}
+
+.followsChip :global(.MuiChip-label) {
+  padding: 0 7px;
+}
+
+.albumCardTitle {
+  color: #ffffff;
+  font-size: 14px;
+  margin: 5px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
