@@ -30,9 +30,7 @@ const Section = ({ title, apiEndpoint }) => {
     fetchAlbums();
   }, [apiEndpoint, title]);
 
-  const visibleAlbums = showAll
-    ? albums
-    : albums.slice(0, 7);
+const visibleAlbums = albums;
 
   return (
     <section className={styles.albumSection}>
